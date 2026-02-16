@@ -1,0 +1,228 @@
+@import "https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700;800;900&display=swap";
+
+// Variables
+$font-primary: "League Spartan", system-ui, sans-serif;
+$bg-color: #212121;
+$text-color: #ddd;
+$card-bg: #2b2b2b;
+$card-border: #eceff133;
+$cta-bg: #0d0d0d;
+$white: #fff;
+$black: #000;
+$transition-speed: 400ms;
+$border-radius: 15px;
+$border-radius-sm: 10px;
+
+// Mixins
+@mixin flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@mixin grid-center {
+    display: grid;
+    place-items: center;
+}
+
+// Keyframes
+@keyframes scale-up-top {
+    0% {
+        transform: scale(0.5);
+        transform-origin: center top;
+    }
+    100% {
+        transform: scale(1);
+        transform-origin: center top;
+    }
+}
+
+// Reset
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: $font-primary;
+}
+
+body {
+    height: 100vh;
+    @include grid-center;
+    font-size: 1.1rem;
+    line-height: 1.2;
+    background-color: $bg-color;
+    color: $text-color;
+}
+
+ul {
+    list-style: none;
+}
+
+// Main Container
+.main {
+    max-width: 75rem;
+    padding: 3em 1.5em;
+
+    &__heading {
+        font-weight: 600;
+        font-size: 2.25em;
+        margin-bottom: 0.75em;
+        text-align: center;
+        color: #eceff1;
+    }
+
+    .cards {
+        position: relative;
+
+        &__inner {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2.5em;
+        }
+    }
+}
+
+// Card Component
+.card {
+    --hsl: var(--hue), var(--saturacion), var(--luminosidad);
+    display: grid;
+    flex: 1 1 14rem;
+    grid-template-rows: auto auto auto 1fr;
+    align-items: start;
+    gap: 1.25em;
+    color: #eceff1;
+    background-color: $card-bg;
+    border: 1px solid $card-border;
+    border-radius: $border-radius;
+    padding: 1.5em 2em;
+    transition: $transition-speed background ease;
+    animation: scale-up-top 0.4s;
+
+    // Card variations
+    &:nth-child(1) {
+        --hue: 165;
+        --saturacion: 82.26%;
+        --luminosidad: 51.37%;
+    }
+
+    &:nth-child(2) {
+        --hue: 291.34;
+        --saturacion: 95.9%;
+        --luminosidad: 61.76%;
+    }
+
+    &:nth-child(3) {
+        --hue: 338.69;
+        --saturacion: 100%;
+        --luminosidad: 48.04%;
+    }
+
+    &:hover {
+        --luminosidad: 95%;
+        background: hsla(var(--hsl), 0.1);
+    }
+
+    &__heading {
+        font-size: 1.05em;
+        font-weight: 600;
+    }
+
+    &__price {
+        font-size: 1.75em;
+        font-weight: 700;
+    }
+
+    &__bullets {
+        line-height: 1.4;
+
+        > li::before {
+            display: inline-block;
+            content: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAN9JREFUSEvtktENgkAQRGc60U6kErUSoRK1EinFTsYsOcmyHHKY8GHkfiA3l3m7s0usfLiyPzbAbMJ/GpGkE8lbLp+oLY5I0gPAAcA5QnLaIoAzeAKoSNq3O1NaMUBSDeCS/My8deaTWhFAkkVi0diJ5pOaPR4AJF0BNKH1r80HABeB5XonWYfKDWxRvDP34IHmt6vvQNIOwMnl3Lj/lmSVhmnGx/TWrnott7ajGYRhjgwkyRl9NB/NwLVv3XRDJbn3laVOs1pRBx7ihx0hU1qEFK1prrLSuw0wm9TvR/QC5Mh2GSDRY0gAAAAASUVORK5CYII=");
+            margin-right: 1rem;
+            transform: translateY(0.25rem);
+        }
+    }
+
+    &__cta {
+        display: block;
+        align-self: end;
+        margin: 1em 0 0.5em;
+        text-align: center;
+        text-decoration: none;
+        color: $white;
+        background-color: $cta-bg;
+        padding: 0.7em;
+        border-radius: $border-radius-sm;
+        font-size: 1rem;
+        font-weight: 600;
+        transition: background-color $transition-speed ease;
+
+        &:hover {
+            background-color: lighten($cta-bg, 10%);
+        }
+    }
+}
+
+// Overlay Component
+.overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    user-select: none;
+    opacity: var(--opacity, 0);
+    -webkit-mask: radial-gradient(25rem 25rem at var(--x) var(--y),
+            #000 1%,
+            transparent 50%);
+    mask: radial-gradient(25rem 25rem at var(--x) var(--y),
+            #000 1%,
+            transparent 50%);
+    transition: opacity 0.4s ease;
+
+    &.cards__inner {
+        .card {
+            background-color: hsla(var(--hsl), 0.15);
+            border-color: hsla(var(--hsl), 1);
+            box-shadow: 0 0 0 1px inset hsl(var(--hsl));
+        }
+
+        .card__cta {
+            grid-row: -1;
+            display: block;
+            width: 100%;
+            background-color: hsl(var(--hsl));
+            box-shadow: 0 0 0 1px hsl(var(--hsl));
+            
+            
+        }
+    }
+}
+
+// Utility classes
+.flow > * + * {
+    margin-top: var(--flow-space, 1em);
+}
+
+// Responsive adjustments
+@media (max-width: 768px) {
+    body {
+        height: auto;
+        min-height: 100vh;
+        padding: 2rem 1rem;
+    }
+
+    .main {
+        padding: 1.5em 1em;
+
+        .cards__inner {
+            gap: 1.5em;
+        }
+    }
+
+    .card {
+        padding: 1.25em 1.5em;
+        
+        &__price {
+            font-size: 1.5em;
+        }
+    }
+}
